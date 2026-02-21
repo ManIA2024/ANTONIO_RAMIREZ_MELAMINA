@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTONIO RAMIREZ — Muebles de Melamina en · Piura</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    /* Unsplash images — free for commercial use, no attribution required */
+    .hero__bg-img {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero__bg-img img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      opacity: 0.12;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <div class="nav__logo">ANTONIO RAMIREZ</div>
+    <ul class="nav__links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#por-que">Nosotros</a></li>
+      <li><a href="#galeria">Galería</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="nav__cta" onclick="openWhatsApp()">Cotizar Ahora</button>
+    <button class="nav__hamburger" id="hamburger" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#servicios" onclick="closeMenu()">Servicios</a></li>
+      <li><a href="#por-que" onclick="closeMenu()">Nosotros</a></li>
+      <li><a href="#galeria" onclick="closeMenu()">Galería</a></li>
+      <li><a href="#contacto" onclick="closeMenu()">Contacto</a></li>
+      <li><a href="#" onclick="openWhatsApp(); closeMenu()">Cotizar por WhatsApp</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero__bg">
+      <!-- Cocina moderna con madera clara — Unsplash (free license) -->
+      <div class="hero__bg-img">
+        <img
+          src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=1800&q=80&auto=format&fit=crop"
+          alt="Cocina moderna en melamina"
+          loading="eager"
+        />
+      </div>
+      <div class="hero__grain"></div>
+      <div class="hero__lines"></div>
+    </div>
+    <div class="hero__content">
+      <span class="hero__tag reveal">Piura, Perú · Fabricación Melamina 18 mm</span>
+      <h1 class="hero__title reveal reveal--delay-1">
+        Espacios que<br /><em>transforman</em><br />tu hogar.
+      </h1>
+      <p class="hero__subtitle reveal reveal--delay-2">
+        Muebles en melamina de <strong>18 mm de espesor</strong> — la garantía de robustez, resistencia al calor y humedad, y una vida útil que supera lo ordinario.
+      </p>
+      <div class="hero__actions reveal reveal--delay-3">
+        <button class="btn btn--primary" onclick="openWhatsApp()">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Solicitar Cotización
+        </button>
+        <a href="#galeria" class="btn btn--ghost">Ver Proyectos ↓</a>
+      </div>
+    </div>
+    <div class="hero__scroll-indicator">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+    <div class="hero__stats reveal reveal--delay-3">
+      <div class="hero__stat">
+        <span class="hero__stat-num">18<small>mm</small></span>
+        <span class="hero__stat-label">Espesor Premium</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">+200</span>
+        <span class="hero__stat-label">Proyectos</span>
+      </div>
+      <div class="hero__stat-divider"></div>
+      <div class="hero__stat">
+        <span class="hero__stat-num">5<small>★</small></span>
+        <span class="hero__stat-label">Satisfacción</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="section servicios" id="servicios">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Lo que hacemos</span>
+        <h2 class="section__title">Nuestros <em>Servicios</em></h2>
+        <p class="section__desc">Desde el primer boceto hasta el último tornillo, gestionamos cada detalle con precisión artesanal.</p>
+      </div>
+      <div class="servicios__grid">
+        <div class="servicio-card reveal reveal--delay-1">
+          <div class="servicio-card__icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/></svg>
+          </div>
+          <span class="servicio-card__num">01</span>
+          <h3>Diseño 3D Personalizado</h3>
+          <p>Visualiza tu mueble antes de fabricarlo. Presentamos renders fotorrealistas para que apruebes cada detalle: colores, medidas y acabados.</p>
+        </div>
+        <div class="servicio-card reveal reveal--delay-2">
+          <div class="servicio-card__icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+          </div>
+          <span class="servicio-card__num">02</span>
+          <h3>Fabricación de Precisión</h3>
+          <p>Corte CNC y melamina de 18 mm de primera calidad. Cada pieza encaja perfectamente, sin tolerancias, con cantos perfectamente terminados.</p>
+        </div>
+        <div class="servicio-card reveal reveal--delay-3">
+          <div class="servicio-card__icon">
+            <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+          </div>
+          <span class="servicio-card__num">03</span>
+          <h3>Armado Profesional en Domicilio</h3>
+          <p>Nuestro equipo instala en tu espacio con cuidado y limpieza. Llegamos, armamos y dejamos todo listo para que disfrutes de inmediato.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- POR QUÉ ELEGIRNOS -->
+  <section class="section por-que" id="por-que">
+    <div class="container">
+      <div class="por-que__inner">
+        <div class="por-que__text reveal">
+          <span class="section__tag">¿Por qué nosotros?</span>
+          <h2 class="section__title">Hechos para el<br /><em>clima de Piura</em></h2>
+          <p>Piura tiene uno de los climas más exigentes del Perú: calor intenso, humedad variable y polvo constante. Nuestros muebles están diseñados para ese entorno.</p>
+          <ul class="por-que__list">
+            <li>
+              <span class="por-que__check">✓</span>
+              <div>
+                <strong>18 mm siempre, sin excepción</strong>
+                <p>Usamos exclusivamente melamina de 18 mm. Mayor peso, mayor rigidez, mayor vida útil — sin importar cuánto la uses.</p>
+              </div>
+            </li>
+            <li>
+              <span class="por-que__check">✓</span>
+              <div>
+                <strong>Resistencia a la humedad y el calor</strong>
+                <p>Tableros con núcleo hidrófugo y cantos sellados al 100% evitan el abovedado, el hinchamiento y el deterioro prematuro.</p>
+              </div>
+            </li>
+            <li>
+              <span class="por-que__check">✓</span>
+              <div>
+                <strong>Garantía real en cada proyecto</strong>
+                <p>Respaldamos nuestro trabajo con garantía estructural. Si algo falla, lo corregimos, sin burocracia.</p>
+              </div>
+            </li>
+          </ul>
+          <button class="btn btn--primary" onclick="openWhatsApp()">Habla con un especialista</button>
+        </div>
+        <div class="por-que__visual reveal reveal--delay-2">
+          <div class="por-que__card-main">
+            <div class="por-que__badge">18 mm</div>
+            <p class="por-que__card-label">Espesor garantizado</p>
+            <div class="por-que__wood-layers">
+              <div class="layer layer--1"></div>
+              <div class="layer layer--2"></div>
+              <div class="layer layer--3"></div>
+              <div class="layer layer--4"></div>
+              <div class="layer layer--5"></div>
+            </div>
+            <p class="por-que__layer-desc">Núcleo aglomerado + laminado termofusionado</p>
+          </div>
+          <div class="por-que__card-secondary">
+            <span>Temperatura máx. Piura</span>
+            <strong>42°C</strong>
+            <p>Nuestros materiales soportan y más.</p>
+          </div>
+          <div class="por-que__img-preview">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80&auto=format&fit=crop&crop=right" alt="Detalle de mueble en melamina premium" loading="lazy" />
+            <div class="por-que__img-caption">Acabado roble nórdico · 18 mm</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA -->
+  <section class="section galeria" id="galeria">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Proyectos Realizados</span>
+        <h2 class="section__title">Nuestra <em>Galería</em></h2>
+        <p class="section__desc">Cada espacio cuenta una historia de funcionalidad y estética. Piura tiene nuestro sello.</p>
+      </div>
+      <div class="galeria__filters reveal">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="cocina">Cocinas</button>
+        <button class="filter-btn" data-filter="closet">Clósets</button>
+        <button class="filter-btn" data-filter="tv">Centros de TV</button>
+      </div>
+      <div class="galeria__grid">
+        <div class="galeria__item reveal" data-category="cocina">
+          <div class="galeria__img galeria__img--1">
+            <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=700&q=80&auto=format&fit=crop" alt="Cocina integral moderna en melamina roble" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Cocina Moderna · Roble Nórdico</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Cocina Integral</h4>
+            <span>Piura Centro</span>
+          </div>
+        </div>
+        <div class="galeria__item galeria__item--tall reveal reveal--delay-1" data-category="closet">
+          <div class="galeria__img galeria__img--2">
+            <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=700&q=80&auto=format&fit=crop" alt="Clóset walk-in blanco y ceniza" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Clóset · Blanco Mate + Ceniza</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Walk-in Clóset</h4>
+            <span>Urbanización Sol</span>
+          </div>
+        </div>
+        <div class="galeria__item reveal reveal--delay-2" data-category="tv">
+          <div class="galeria__img galeria__img--3">
+            <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=700&q=80&auto=format&fit=crop" alt="Centro de entretenimiento moderno" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Centro de Entret. · Wengué</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Centro de Entretenimiento</h4>
+            <span>Res. Los Pinos</span>
+          </div>
+        </div>
+        <div class="galeria__item reveal reveal--delay-1" data-category="cocina">
+          <div class="galeria__img galeria__img--4">
+            <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=700&q=80&auto=format&fit=crop" alt="Isla de cocina en melamina antracita" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Isla de Cocina · Antracita</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Isla + Mueble Bajo</h4>
+            <span>Nuevo Piura</span>
+          </div>
+        </div>
+        <div class="galeria__item galeria__item--wide reveal reveal--delay-2" data-category="closet">
+          <div class="galeria__img galeria__img--5">
+            <img src="https://images.unsplash.com/photo-1616594039964-ae9021a400a0?w=1000&q=80&auto=format&fit=crop" alt="Dormitorio matrimonial con closet empotrado" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Dormitorio Completo · Premium</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Dormitorio Matrimonial</h4>
+            <span>Piura Golf</span>
+          </div>
+        </div>
+        <div class="galeria__item reveal reveal--delay-3" data-category="tv">
+          <div class="galeria__img galeria__img--6">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700&q=80&auto=format&fit=crop" alt="Mueble librería con televisor" loading="lazy" />
+            <div class="galeria__overlay">
+              <span>Librero + TV · Roble</span>
+            </div>
+          </div>
+          <div class="galeria__info">
+            <h4>Mueble Librería TV</h4>
+            <span>Centro Comercial</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIOS -->
+  <section class="section testimonios">
+    <div class="container">
+      <div class="section__header reveal">
+        <span class="section__tag">Lo que dicen</span>
+        <h2 class="section__title">Clientes <em>satisfechos</em></h2>
+      </div>
+      <div class="testimonios__grid">
+        <div class="testimonio reveal reveal--delay-1">
+          <div class="testimonio__stars">★★★★★</div>
+          <p>"La cocina quedó exactamente como el render. Increíble calidad de acabados y el equipo fue súper profesional durante el armado."</p>
+          <div class="testimonio__author">
+            <div class="testimonio__avatar">MR</div>
+            <div>
+              <strong>María R.</strong>
+              <span>Piura Centro</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio reveal reveal--delay-2">
+          <div class="testimonio__stars">★★★★★</div>
+          <p>"Ya van 2 años y los muebles están perfectos. El calor piurano no ha afectado para nada. Vale cada sol invertido."</p>
+          <div class="testimonio__author">
+            <div class="testimonio__avatar">JC</div>
+            <div>
+              <strong>José C.</strong>
+              <span>Urbanización El Golf</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonio reveal reveal--delay-3">
+          <div class="testimonio__stars">★★★★★</div>
+          <p>"Pedí el clóset más grande de la casa. Cumplieron con los plazos, limpiaron todo y el resultado es de revista. Los recomiendo al 100%."</p>
+          <div class="testimonio__author">
+            <div class="testimonio__avatar">LP</div>
+            <div>
+              <strong>Lucía P.</strong>
+              <span>Res. Los Pinos</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section class="section contacto" id="contacto">
+    <div class="container">
+      <div class="contacto__inner">
+        <div class="contacto__text reveal">
+          <span class="section__tag">Escríbenos</span>
+          <h2 class="section__title">Empieza tu<br /><em>proyecto hoy</em></h2>
+          <p>Cuéntanos qué espacio quieres transformar y te enviamos una propuesta sin compromiso. Atendemos en Piura y distritos.</p>
+          <div class="contacto__info">
+            <div class="contacto__info-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              <span>Piura, Perú</span>
+            </div>
+            <div class="contacto__info-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+              <span>+51 999 999 999</span>
+            </div>
+            <div class="contacto__info-item">
+              <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+              <span><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="75161a1b011416011a351810191418131a07185b0510">[email&#160;protected]</a></span>
+            </div>
+          </div>
+        </div>
+        <form class="contacto__form reveal reveal--delay-2" id="contactForm" onsubmit="handleSubmit(event)">
+          <div class="form__group">
+            <label>Nombre completo</label>
+            <input type="text" placeholder="Tu nombre" required />
+          </div>
+          <div class="form__group">
+            <label>Teléfono / WhatsApp</label>
+            <input type="tel" placeholder="+51 999 000 000" required />
+          </div>
+          <div class="form__group">
+            <label>¿Qué mueble necesitas?</label>
+            <select required>
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option>Cocina Integral</option>
+              <option>Clóset / Vestidor</option>
+              <option>Centro de Entretenimiento</option>
+              <option>Mueble de Baño</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div class="form__group">
+            <label>Mensaje (opcional)</label>
+            <textarea placeholder="Cuéntanos sobre tu espacio, medidas aproximadas, colores que te gustan..." rows="3"></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Enviar Consulta</button>
+          <p class="form__note">O contáctanos directamente por <a href="#" onclick="openWhatsApp()">WhatsApp</a></p>
+          <div class="form__success" id="formSuccess">
+            ✓ Mensaje enviado. Te contactaremos pronto.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">MELAMFORM</div>
+          <p>Diseño, fabricación y armado de muebles en melamina de 18 mm. Calidad premium hecha en Piura.</p>
+        </div>
+        <div class="footer__links">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#por-que">Por qué elegirnos</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer__links">
+          <h4>Servicios</h4>
+          <ul>
+            <li><a href="#">Diseño 3D</a></li>
+            <li><a href="#">Cocinas</a></li>
+            <li><a href="#">Clósets</a></li>
+            <li><a href="#">TV & Salas</a></li>
+          </ul>
+        </div>
+        <div class="footer__social-col">
+          <h4>Síguenos</h4>
+          <div class="footer__social">
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="TikTok">
+              <svg width="18" height="18" fill="currentColor" viewBox="0 0 24 24"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+            </a>
+          </div>
+          <button class="btn btn--primary btn--sm" onclick="openWhatsApp()" style="margin-top:1rem;">
+            💬 WhatsApp
+          </button>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2025 ANTONIO RAMIREZ· Piura, Perú. Todos los derechos reservados.</p>
+        <p>Hecho con precisión artesanal 🪵</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOTANTE -->
+  <button class="whatsapp-float" onclick="openWhatsApp()" aria-label="Contactar por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </button>
+
+  <script src="main.js" defer></script>
+
+</body>
+</html>
