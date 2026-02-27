@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>MELAMFORM · Cotizador Interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,600&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+/* ══════════════════════════════════════
+   VARIABLES
+══════════════════════════════════════ */
+:root{
+  --bg:       #F5F2EE;
+  --bg2:      #EDEAE5;
+  --bg3:      #E5E0D8;
+  --white:    #FAFAF8;
+  --text:     #1A1714;
+  --muted:    #6B6460;
+  --muted2:   #9A9490;
+  --dark:     #2C2926;
+  --oak:      #C4A882;
+  --oak-lt:   #D9C4A8;
+  --oak-dk:   #9C7E5A;
+  --border:   rgba(44,41,38,.1);
+  --border2:  rgba(44,41,38,.2);
+  --green:    #3D8B5E;
+  --serif:    'Cormorant Garamond', Georgia, serif;
+  --sans:     'Montserrat', sans-serif;
+  --ease:     cubic-bezier(.4,0,.2,1);
+  --ease-out: cubic-bezier(0,0,.2,1);
+  --r:        6px;
+  --r-lg:     16px;
+}
+
+/* ══════════════════════════════════════
+   BASE
+══════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{font-size:15px;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.6;min-height:100vh}
+button{cursor:pointer;border:none;font-family:inherit}
+input,select{font-family:inherit;outline:none}
+
+/* ══════════════════════════════════════
+   LAYOUT
+══════════════════════════════════════ */
+.page-wrap{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 380px;
+  grid-template-rows:auto 1fr auto;
+}
+
+/* TOP NAV */
+.topnav{
+  grid-column:1/-1;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.2rem clamp(1.5rem,4vw,3rem);
+  border-bottom:1px solid var(--border);
+  background:rgba(245,242,238,.9);
+  backdrop-filter:blur(10px);
+  position:sticky;top:0;z-index:100;
+}
+.nav-logo{font-family:var(--serif);font-size:1.4rem;font-weight:600;letter-spacing:.15em;color:var(--text)}
+.nav-back{display:flex;align-items:center;gap:.5rem;font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-back:hover{color:var(--text)}
+.nav-steps{display:flex;align-items:center;gap:.4rem}
+.ns-dot{width:8px;height:8px;border-radius:50%;background:var(--border2);transition:all .3s var(--ease)}
+.ns-dot.done{background:var(--oak-dk)}
+.ns-dot.active{background:var(--oak);width:24px;border-radius:50px}
+
+/* LEFT — CONFIGURATOR */
+.config-panel{
+  grid-column:1;
+  padding:clamp(2rem,4vw,3.5rem) clamp(1.5rem,4vw,3rem);
+  overflow-y:auto;
+  max-height:calc(100vh - 65px);
+  position:sticky;
+  top:65px;
+}
+
+/* RIGHT — PRICE PANEL */
+.price-panel{
+  grid-column:2;
+  background:var(--dark);
+  position:sticky;
+  top:65px;
+  height:calc(100vh - 65px);
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  padding:2.5rem 2rem;
+  border-left:1px solid rgba(255,255,255,.06);
+}
+
+/* BOTTOM BAR */
+.bottombar{
+  grid-column:1/-1;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1rem clamp(1.5rem,4vw,3rem);
+  background:var(--white);
+  border-top:1px solid var(--border);
+  gap:1rem;
+  flex-wrap:wrap;
+}
+.bottombar-hint{font-size:.78rem;color:var(--muted)}
+.bottombar-hint strong{color:var(--text);font-weight:500}
+
+/* ══════════════════════════════════════
+   BUTTONS
+══════════════════════════════════════ */
+.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.8rem 1.8rem;font-family:var(--sans);font-size:.78rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:var(--r);transition:all .25s var(--ease);cursor:pointer;border:1.5px solid transparent}
+.btn-dark{background:var(--dark);color:var(--white);border-color:var(--dark)}
+.btn-dark:hover{background:transparent;color:var(--dark);transform:translateY(-1px)}
+.btn-oak{background:var(--oak);color:var(--dark);border-color:var(--oak)}
+.btn-oak:hover{background:transparent;color:var(--oak);border-color:var(--oak);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--text);border-color:var(--border2)}
+.btn-ghost:hover{border-color:var(--dark)}
+.btn-green{background:var(--green);color:#fff;border-color:var(--green)}
+.btn-green:hover{filter:brightness(1.1);transform:translateY(-1px)}
+.btn-sm{padding:.55rem 1.1rem;font-size:.72rem}
+.btn:disabled{opacity:.35;cursor:not-allowed;transform:none!important}
+
+/* ══════════════════════════════════════
+   SECTION HEADER
+══════════════════════════════════════ */
+.step-tag{display:flex;align-items:center;gap:.6rem;font-size:.68rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--oak-dk);margin-bottom:.8rem}
+.step-tag-num{width:22px;height:22px;border-radius:50%;background:var(--oak);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700}
+.step-title{font-family:var(--serif);font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:300;line-height:1.2;margin-bottom:.5rem}
+.step-title em{font-style:italic;color:var(--oak-dk)}
+.step-desc{font-size:.85rem;color:var(--muted);margin-bottom:2rem;max-width:520px}
+.step-divider{height:1px;background:var(--border);margin:2.5rem 0}
+
+/* ══════════════════════════════════════
+   FURNITURE TYPE CARDS
+══════════════════════════════════════ */
+.type-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin-bottom:1rem}
+.type-card{
+  background:var(--white);border:2px solid var(--border);border-radius:var(--r-lg);
+  padding:1.4rem;cursor:pointer;transition:all .25s var(--ease);text-align:left;
+  position:relative;overflow:hidden;
+}
+.type-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--oak-lt),transparent);opacity:0;transition:opacity .3s}
+.type-card:hover{border-color:var(--oak-lt);transform:translateY(-2px);box-shadow:0 8px 24px rgba(44,41,38,.08)}
+.type-card:hover::before{opacity:.08}
+.type-card.selected{border-color:var(--oak);background:var(--white)}
+.type-card.selected::before{opacity:.1}
+.type-card-check{position:absolute;top:.8rem;right:.8rem;width:20px;height:20px;border-radius:50%;background:var(--oak);color:var(--dark);display:flex;align-items:center;justify-content:center;font-size:.65rem;font-weight:700;opacity:0;transform:scale(0);transition:all .25s var(--ease)}
+.type-card.selected .type-card-check{opacity:1;transform:scale(1)}
+.type-card-emoji{font-size:2rem;margin-bottom:.7rem;display:block;line-height:1}
+.type-card-name{font-family:var(--serif);font-size:1.1rem;font-weight:400;margin-bottom:.2rem}
+.type-card-sub{font-size:.72rem;color:var(--muted)}
+
+/* ══════════════════════════════════════
+   DIMENSIONS
+══════════════════════════════════════ */
+.dims-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-bottom:1.5rem}
+.dim-group{display:flex;flex-direction:column;gap:.5rem}
+.dim-label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.dim-input-wrap{display:flex;align-items:center;background:var(--white);border:1.5px solid var(--border2);border-radius:var(--r);overflow:hidden;transition:border-color .2s}
+.dim-input-wrap:focus-within{border-color:var(--oak)}
+.dim-input-wrap input{flex:1;padding:.7rem .8rem;background:transparent;border:none;font-size:.92rem;color:var(--text);width:0;min-width:0}
+.dim-unit{padding:.7rem .8rem;font-size:.72rem;font-weight:600;color:var(--muted);background:var(--bg2);border-left:1px solid var(--border)}
+.dim-hint{font-size:.68rem;color:var(--muted2)}
+
+/* Slider */
+.slider-group{display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.5rem}
+.slider-head{display:flex;justify-content:space-between;align-items:center}
+.slider-label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.slider-val{font-size:.85rem;font-weight:600;color:var(--oak-dk);font-family:'Montserrat',sans-serif}
+input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:100%;height:5px;background:var(--border2);border-radius:50px;outline:none;cursor:pointer;
+  background:linear-gradient(to right,var(--oak) 0%,var(--oak) var(--pct,50%),var(--border2) var(--pct,50%),var(--border2) 100%);
+}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;background:var(--oak);border-radius:50%;box-shadow:0 2px 8px rgba(44,41,38,.25);cursor:pointer;transition:transform .2s}
+input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2)}
+
+/* ══════════════════════════════════════
+   MATERIAL OPTIONS
+══════════════════════════════════════ */
+.material-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:.75rem;margin-bottom:1.5rem}
+.mat-card{
+  background:var(--white);border:2px solid var(--border);border-radius:var(--r);
+  padding:.9rem .7rem;cursor:pointer;text-align:center;transition:all .2s var(--ease);
+}
+.mat-card:hover{border-color:var(--oak-lt);transform:translateY(-1px)}
+.mat-card.selected{border-color:var(--oak);background:var(--bg2)}
+.mat-swatch{width:36px;height:36px;border-radius:6px;margin:0 auto .5rem;border:1px solid var(--border);transition:transform .2s}
+.mat-card:hover .mat-swatch{transform:scale(1.1)}
+.mat-name{font-size:.72rem;font-weight:500;color:var(--text);line-height:1.3}
+.mat-price{font-size:.65rem;color:var(--oak-dk);font-weight:600;margin-top:.15rem}
+
+/* ══════════════════════════════════════
+   EXTRAS / TOGGLES
+══════════════════════════════════════ */
+.extras-list{display:flex;flex-direction:column;gap:.7rem}
+.extra-item{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--white);border:1.5px solid var(--border);border-radius:var(--r);
+  padding:1rem 1.2rem;cursor:pointer;transition:all .2s var(--ease);
+  gap:1rem;
+}
+.extra-item:hover{border-color:var(--oak-lt)}
+.extra-item.selected{border-color:var(--oak);background:var(--bg2)}
+.extra-info{display:flex;align-items:center;gap:.9rem;flex:1}
+.extra-icon{font-size:1.4rem;flex-shrink:0;line-height:1}
+.extra-text strong{display:block;font-size:.85rem;font-weight:500;margin-bottom:.1rem}
+.extra-text span{font-size:.72rem;color:var(--muted)}
+.extra-right{display:flex;align-items:center;gap:.8rem}
+.extra-price{font-size:.8rem;font-weight:600;color:var(--oak-dk);white-space:nowrap}
+.toggle{
+  width:42px;height:24px;border-radius:50px;background:var(--border2);
+  position:relative;flex-shrink:0;transition:background .25s var(--ease);
+}
+.toggle::after{content:'';position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--white);box-shadow:0 1px 3px rgba(0,0,0,.2);transition:transform .25s var(--ease)}
+.extra-item.selected .toggle{background:var(--oak)}
+.extra-item.selected .toggle::after{transform:translateX(18px)}
+
+/* ══════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════ */
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.fg{display:flex;flex-direction:column;gap:.4rem}
+.fg label{font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.fg input,.fg select,.fg textarea{
+  background:var(--white);border:1.5px solid var(--border2);border-radius:var(--r);
+  padding:.75rem .9rem;color:var(--text);font-size:.88rem;transition:border-color .2s;
+}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--oak)}
+.fg textarea{resize:none;min-height:80px}
+.fg-full{grid-column:1/-1}
+
+/* ══════════════════════════════════════
+   PRICE PANEL (RIGHT)
+══════════════════════════════════════ */
+.pp-logo{font-family:var(--serif);font-size:.95rem;font-weight:600;letter-spacing:.2em;color:rgba(255,255,255,.3);margin-bottom:2rem}
+.pp-label{font-size:.65rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(196,168,130,.6);margin-bottom:.5rem}
+.pp-total{
+  font-family:var(--serif);font-size:clamp(2.8rem,5vw,4rem);font-weight:300;
+  color:var(--white);line-height:1;margin-bottom:.4rem;
+  letter-spacing:-.02em;transition:color .3s;
+}
+.pp-total.updating{color:var(--oak)}
+.pp-currency{font-size:1.2rem;vertical-align:super;margin-right:.2rem;opacity:.7}
+.pp-range{font-size:.78rem;color:rgba(255,255,255,.35);margin-bottom:2rem}
+
+/* Breakdown */
+.pp-breakdown{flex:1;display:flex;flex-direction:column;gap:0;margin-bottom:1.5rem}
+.pp-line{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.06);
+  animation:lineIn .3s var(--ease-out);
+}
+@keyframes lineIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.pp-line:last-child{border-bottom:none}
+.pp-line-name{font-size:.8rem;color:rgba(255,255,255,.5);flex:1}
+.pp-line-name strong{display:block;color:rgba(255,255,255,.85);font-weight:500;margin-bottom:.1rem}
+.pp-line-amt{font-size:.85rem;font-weight:600;color:rgba(196,168,130,.9);font-family:'Montserrat',sans-serif;white-space:nowrap;margin-left:.8rem}
+.pp-line-amt.zero{color:rgba(255,255,255,.25)}
+
+/* Savings pill */
+.pp-savings{
+  background:rgba(61,139,94,.15);border:1px solid rgba(61,139,94,.3);
+  border-radius:var(--r);padding:.6rem 1rem;text-align:center;margin-bottom:1.5rem;
+  font-size:.75rem;color:#6ecf94;font-weight:500;
+  transition:opacity .3s;
+}
+.pp-savings.hidden{opacity:0}
+
+/* CTA */
+.pp-cta{display:flex;flex-direction:column;gap:.7rem}
+.pp-disclaimer{font-size:.65rem;color:rgba(255,255,255,.2);text-align:center;line-height:1.6}
+
+/* Visual meter */
+.pp-meter-wrap{margin-bottom:1.5rem}
+.pp-meter-label{font-size:.65rem;color:rgba(255,255,255,.3);margin-bottom:.5rem;display:flex;justify-content:space-between}
+.pp-meter{height:4px;background:rgba(255,255,255,.08);border-radius:50px;overflow:hidden}
+.pp-meter-fill{height:100%;background:linear-gradient(90deg,var(--oak-dk),var(--oak));border-radius:50px;transition:width .6s var(--ease-out);width:0%}
+
+/* Summary badge */
+.pp-badge{
+  display:inline-flex;align-items:center;gap:.4rem;
+  background:rgba(196,168,130,.1);border:1px solid rgba(196,168,130,.2);
+  border-radius:50px;padding:.3rem .8rem;font-size:.68rem;color:var(--oak-lt);
+  margin-bottom:1rem;font-weight:500;
+}
+
+/* ══════════════════════════════════════
+   STEP NAVIGATION
+══════════════════════════════════════ */
+.step-nav{display:flex;justify-content:space-between;align-items:center;margin-top:2.5rem;padding-top:1.5rem;border-top:1px solid var(--border)}
+.step-progress{font-size:.75rem;color:var(--muted)}
+.step-progress strong{color:var(--text)}
+
+/* ══════════════════════════════════════
+   SUCCESS SCREEN
+══════════════════════════════════════ */
+.success-screen{
+  display:none;text-align:center;padding:4rem 2rem;
+  animation:fadeIn .5s var(--ease-out);
+}
+.success-screen.show{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.success-icon{font-size:4rem;margin-bottom:1rem;display:block;animation:popIn .5s var(--ease)}
+@keyframes popIn{from{transform:scale(0)}50%{transform:scale(1.15)}to{transform:scale(1)}}
+.success-title{font-family:var(--serif);font-size:2.5rem;font-weight:300;margin-bottom:.8rem}
+.success-title em{font-style:italic;color:var(--oak-dk)}
+.success-desc{color:var(--muted);font-size:.9rem;margin-bottom:2rem;max-width:460px;margin-left:auto;margin-right:auto}
+.success-ref{font-family:'Montserrat',sans-serif;font-size:.75rem;letter-spacing:.2em;color:var(--oak-dk);background:var(--bg2);padding:.4rem 1rem;border-radius:50px;display:inline-block;margin-bottom:2rem}
+
+/* ══════════════════════════════════════
+   STEP PANELS
+══════════════════════════════════════ */
+.step-panel{display:none}
+.step-panel.active{display:block;animation:fadeIn .35s var(--ease-out)}
+
+/* ══════════════════════════════════════
+   RESPONSIVE
+══════════════════════════════════════ */
+@media(max-width:900px){
+  .page-wrap{grid-template-columns:1fr;grid-template-rows:auto 1fr auto auto}
+  .config-panel{max-height:none;position:static;grid-column:1;padding:1.5rem 1.2rem}
+  .price-panel{grid-column:1;grid-row:3;height:auto;position:static;flex-direction:row;flex-wrap:wrap;align-items:flex-start;gap:1.5rem;padding:1.5rem 1.2rem}
+  .pp-total{font-size:2.8rem}
+  .pp-breakdown{flex:1;min-width:200px}
+  .pp-cta{flex:1;min-width:200px}
+  .bottombar{grid-row:4}
+}
+@media(max-width:600px){
+  .type-grid{grid-template-columns:1fr 1fr}
+  .dims-grid{grid-template-columns:1fr 1fr}
+  .form-grid{grid-template-columns:1fr}
+  .nav-steps{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="page-wrap">
+
+  <!-- TOP NAV -->
+  <nav class="topnav">
+    <a href="#" class="nav-back">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+      Volver al inicio
+    </a>
+    <div class="nav-logo">MELAMFORM</div>
+    <div class="nav-steps" id="navSteps">
+      <div class="ns-dot active" id="ndot0"></div>
+      <div class="ns-dot" id="ndot1"></div>
+      <div class="ns-dot" id="ndot2"></div>
+      <div class="ns-dot" id="ndot3"></div>
+    </div>
+  </nav>
+
+  <!-- ════════════════════════════════
+       LEFT — CONFIGURATOR
+  ════════════════════════════════ -->
+  <div class="config-panel">
+
+    <!-- STEP 1: Tipo de mueble -->
+    <div class="step-panel active" id="step-0">
+      <div class="step-tag">
+        <div class="step-tag-num">1</div>
+        Tipo de Mueble
+      </div>
+      <h1 class="step-title">¿Qué espacio quieres<br/><em>transformar?</em></h1>
+      <p class="step-desc">Selecciona el tipo de mueble que necesitas. El precio base se calculará automáticamente.</p>
+
+      <div class="type-grid">
+        <button class="type-card" data-type="cocina" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">🍳</span>
+          <div class="type-card-name">Cocina Integral</div>
+          <div class="type-card-sub">Módulos altos y bajos</div>
+        </button>
+        <button class="type-card" data-type="closet" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">👔</span>
+          <div class="type-card-name">Clóset / Vestidor</div>
+          <div class="type-card-sub">Walk-in o empotrado</div>
+        </button>
+        <button class="type-card" data-type="tv" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">📺</span>
+          <div class="type-card-name">Centro de TV</div>
+          <div class="type-card-sub">Con nichos y cajoneras</div>
+        </button>
+        <button class="type-card" data-type="banio" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">🚿</span>
+          <div class="type-card-name">Mueble de Baño</div>
+          <div class="type-card-sub">Bajo lavabo + espejo</div>
+        </button>
+        <button class="type-card" data-type="escritorio" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">💻</span>
+          <div class="type-card-name">Escritorio / Oficina</div>
+          <div class="type-card-sub">Con cajones y libreros</div>
+        </button>
+        <button class="type-card" data-type="otro" onclick="selectType(this)">
+          <div class="type-card-check">✓</div>
+          <span class="type-card-emoji">🪵</span>
+          <div class="type-card-name">Proyecto Especial</div>
+          <div class="type-card-sub">Diseño a tu medida</div>
+        </button>
+      </div>
+
+      <div class="step-nav">
+        <span class="step-progress">Paso <strong>1</strong> de 4</span>
+        <button class="btn btn-dark" onclick="nextStep()" id="btn-next-0" disabled>
+          Siguiente
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- STEP 2: Medidas -->
+    <div class="step-panel" id="step-1">
+      <div class="step-tag">
+        <div class="step-tag-num">2</div>
+        Medidas del Espacio
+      </div>
+      <h1 class="step-title">¿Cuánto espacio<br/><em>tenemos?</em></h1>
+      <p class="step-desc">Ingresa las medidas aproximadas. No te preocupes por ser exacto — nuestro equipo verificará en domicilio.</p>
+
+      <div class="dims-grid" id="dimsGrid">
+        <div class="dim-group">
+          <div class="dim-label">Ancho</div>
+          <div class="dim-input-wrap">
+            <input type="number" id="dimW" min="0.5" max="20" step="0.1" placeholder="0.00" oninput="updateDims()"/>
+            <div class="dim-unit">m</div>
+          </div>
+          <div class="dim-hint">Mínimo 0.5 m</div>
+        </div>
+        <div class="dim-group">
+          <div class="dim-label">Alto</div>
+          <div class="dim-input-wrap">
+            <input type="number" id="dimH" min="0.5" max="3.5" step="0.1" placeholder="0.00" oninput="updateDims()"/>
+            <div class="dim-unit">m</div>
+          </div>
+          <div class="dim-hint">Estándar: 2.40 m</div>
+        </div>
+        <div class="dim-group" id="dimDepthGroup">
+          <div class="dim-label">Fondo</div>
+          <div class="dim-input-wrap">
+            <input type="number" id="dimD" min="0.3" max="1.5" step="0.05" placeholder="0.00" oninput="updateDims()"/>
+            <div class="dim-unit">m</div>
+          </div>
+          <div class="dim-hint">Estándar: 0.60 m</div>
+        </div>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <div class="slider-label">Cantidad de Módulos</div>
+          <div class="slider-val" id="modulosVal">4 módulos</div>
+        </div>
+        <input type="range" id="modulosSlider" min="1" max="12" value="4" oninput="updateModulos(this)"/>
+      </div>
+
+      <div class="slider-group">
+        <div class="slider-head">
+          <div class="slider-label">Puertas con Jaladores</div>
+          <div class="slider-val" id="puertasVal">4 puertas</div>
+        </div>
+        <input type="range" id="puertasSlider" min="0" max="20" value="4" oninput="updatePuertas(this)"/>
+      </div>
+
+      <div id="areaDisplay" style="background:var(--bg2);border-radius:var(--r);padding:.9rem 1.2rem;font-size:.83rem;color:var(--muted);margin-top:.5rem">
+        Área calculada: <strong id="areaCalc" style="color:var(--text)">— m²</strong>
+        · Precio por m²: <strong style="color:var(--oak-dk)" id="precioM2">—</strong>
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="prevStep()">← Anterior</button>
+        <span class="step-progress">Paso <strong>2</strong> de 4</span>
+        <button class="btn btn-dark" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Materiales y acabados -->
+    <div class="step-panel" id="step-2">
+      <div class="step-tag">
+        <div class="step-tag-num">3</div>
+        Materiales y Acabados
+      </div>
+      <h1 class="step-title">Elige tu<br/><em>estilo</em></h1>
+      <p class="step-desc">Todos nuestros materiales son melamina de 18 mm. Elige el acabado que más te gusta.</p>
+
+      <div class="dim-label" style="margin-bottom:.8rem">Color y Acabado</div>
+      <div class="material-grid" id="materialGrid"></div>
+
+      <div class="step-divider"></div>
+
+      <div class="dim-label" style="margin-bottom:.8rem">Tipo de Jalador / Tirador</div>
+      <div class="material-grid" id="jaladorGrid"></div>
+
+      <div class="step-divider"></div>
+
+      <div class="dim-label" style="margin-bottom:1rem">Extras y Adicionales</div>
+      <div class="extras-list" id="extrasList"></div>
+
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="prevStep()">← Anterior</button>
+        <span class="step-progress">Paso <strong>3</strong> de 4</span>
+        <button class="btn btn-dark" onclick="nextStep()">Siguiente →</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Datos de contacto -->
+    <div class="step-panel" id="step-3">
+      <div class="step-tag">
+        <div class="step-tag-num">4</div>
+        Tus Datos
+      </div>
+      <h1 class="step-title">Casi listo para tu<br/><em>cotización</em></h1>
+      <p class="step-desc">Déjanos tus datos y te enviaremos la propuesta detallada con renders 3D en menos de 24 horas.</p>
+
+      <div class="form-grid">
+        <div class="fg"><label>Nombre completo *</label><input type="text" id="ctNombre" placeholder="Juan Pérez" required/></div>
+        <div class="fg"><label>Teléfono / WhatsApp *</label><input type="tel" id="ctTel" placeholder="+51 999 000 000" required/></div>
+        <div class="fg"><label>Email</label><input type="email" id="ctEmail" placeholder="tu@email.com"/></div>
+        <div class="fg"><label>Distrito en Piura</label>
+          <select id="ctDistrito">
+            <option value="">Selecciona...</option>
+            <option>Piura</option><option>Castilla</option><option>Catacaos</option>
+            <option>El Golf</option><option>Los Pinos</option><option>Paita</option><option>Otro</option>
+          </select>
+        </div>
+        <div class="fg fg-full"><label>¿Algo más que quieras agregar?</label>
+          <textarea id="ctNota" placeholder="Menciona si tienes un plazo específico, colores exactos, referencias de fotos, etc." rows="3"></textarea>
+        </div>
+      </div>
+
+      <div style="background:var(--bg2);border-radius:var(--r);padding:1rem 1.2rem;font-size:.78rem;color:var(--muted);line-height:1.7">
+        🔒 Tus datos son confidenciales y solo se usarán para enviarte la cotización.<br/>
+        📐 Un especialista visitará tu domicilio sin costo para verificar las medidas.
+      </div>
+
+      <div class="step-nav">
+        <button class="btn btn-ghost" onclick="prevStep()">← Anterior</button>
+        <span class="step-progress">Paso <strong>4</strong> de 4</span>
+        <button class="btn btn-green" onclick="submitQuote()" style="gap:.6rem">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Enviar por WhatsApp
+        </button>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="success-screen" id="successScreen">
+      <span class="success-icon">🎉</span>
+      <h2 class="success-title">¡Cotización <em>enviada!</em></h2>
+      <p class="success-desc">Tu solicitud ha sido recibida. Nuestro equipo te contactará en menos de <strong>2 horas</strong> para coordinar la visita técnica gratuita.</p>
+      <div class="success-ref" id="successRef">COT-XXXX</div>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-dark" onclick="resetQuote()">Nueva Cotización</button>
+        <button class="btn btn-oak" onclick="openWA()">Chatear por WhatsApp</button>
+      </div>
+    </div>
+
+  </div><!-- /config-panel -->
+
+  <!-- ════════════════════════════════
+       RIGHT — PRICE PANEL
+  ════════════════════════════════ -->
+  <div class="price-panel">
+    <div class="pp-logo">MELAMFORM</div>
+
+    <div class="pp-badge" id="ppBadge">
+      <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" opacity=".6"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+      Melamina 18 mm garantizada
+    </div>
+
+    <div class="pp-label">Precio Estimado</div>
+    <div class="pp-total" id="ppTotal"><span class="pp-currency">S/</span><span id="ppNum">0</span></div>
+    <div class="pp-range" id="ppRange">Selecciona el tipo de mueble para comenzar</div>
+
+    <div class="pp-meter-wrap">
+      <div class="pp-meter-label">
+        <span>Básico</span><span>Premium</span>
+      </div>
+      <div class="pp-meter">
+        <div class="pp-meter-fill" id="ppMeter"></div>
+      </div>
+    </div>
+
+    <div class="pp-savings hidden" id="ppSavings">
+      🏷️ Incluye instalación y diseño 3D gratis — valor S/ 350
+    </div>
+
+    <div class="pp-label">Desglose</div>
+    <div class="pp-breakdown" id="ppBreakdown">
+      <div class="pp-line">
+        <div class="pp-line-name"><strong>Tipo de mueble</strong>Selecciona para ver</div>
+        <div class="pp-line-amt zero">—</div>
+      </div>
+    </div>
+
+    <div class="pp-cta">
+      <button class="btn btn-oak btn-full" onclick="goToStep(3)">
+        Obtener cotización exacta
+      </button>
+      <button class="btn btn-full" style="background:rgba(255,255,255,.07);color:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.1);font-size:.75rem;padding:.7rem" onclick="openWA()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" style="color:#25D366"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Consultar por WhatsApp
+      </button>
+      <p class="pp-disclaimer">Precio referencial. La cotización final se entrega tras visita técnica gratuita en tu domicilio en Piura.</p>
+    </div>
+  </div>
+
+  <!-- BOTTOM BAR -->
+  <div class="bottombar">
+    <div class="bottombar-hint">
+      ✓ Melamina <strong>18 mm</strong> garantizada · ✓ Instalación incluida · ✓ Diseño 3D gratuito · ✓ Servicio en Piura
+    </div>
+    <div style="display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--muted)">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.81a19.79 19.79 0 01-3.07-8.68A2 2 0 012 1h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+      +51 999 999 999
+    </div>
+  </div>
+
+</div><!-- /page-wrap -->
+
+<script>
+'use strict';
+
+/* ═══════════════════════════════
+   CONFIG DATA
+═══════════════════════════════ */
+const TIPOS = {
+  cocina:     { name:'Cocina Integral',    emoji:'🍳', base:280, label:'por m² de módulos' },
+  closet:     { name:'Clóset / Vestidor',  emoji:'👔', base:240, label:'por m² de planos'  },
+  tv:         { name:'Centro de TV',       emoji:'📺', base:320, label:'por módulo'         },
+  banio:      { name:'Mueble de Baño',     emoji:'🚿', base:380, label:'por módulo'         },
+  escritorio: { name:'Escritorio',         emoji:'💻', base:260, label:'por m² de superficie'},
+  otro:       { name:'Proyecto Especial',  emoji:'🪵', base:300, label:'personalizado'       },
+};
+
+const MATERIALES = [
+  { id:'roble',     name:'Roble Nórdico',   hex:'#C4A882', mult:1.0,  price:'+S/ 0'  },
+  { id:'ceniza',    name:'Ceniza Clara',     hex:'#D4CFC8', mult:1.0,  price:'+S/ 0'  },
+  { id:'blanco',    name:'Blanco Mate',      hex:'#F0EDE8', mult:0.95, price:'-5%'    },
+  { id:'antracita', name:'Antracita',        hex:'#3A3530', mult:1.08, price:'+8%'    },
+  { id:'wenguee',   name:'Wengué Oscuro',    hex:'#5C3A1E', mult:1.05, price:'+5%'    },
+  { id:'arena',     name:'Arena Sahara',     hex:'#DED0B0', mult:1.0,  price:'+S/ 0'  },
+  { id:'grafito',   name:'Grafito',          hex:'#6B6460', mult:1.02, price:'+2%'    },
+  { id:'nogal',     name:'Nogal Americano',  hex:'#8B5E3C', mult:1.12, price:'+12%'   },
+];
+
+const JALADORES = [
+  { id:'perfil',   name:'Perfil Aluminio', emoji:'➖', mult:1.0,  price:'+S/ 0'  },
+  { id:'boton',    name:'Botón Negro',     emoji:'⚫', mult:1.03, price:'+3%'    },
+  { id:'barra',    name:'Barra Acero',     emoji:'|',  mult:1.05, price:'+5%'    },
+  { id:'sin',      name:'Sin Jalador',     emoji:'✕', mult:0.96, price:'-4%'    },
+  { id:'empuje',   name:'Push to Open',   emoji:'👆', mult:1.08, price:'+8%'    },
+];
+
+const EXTRAS = [
+  { id:'luz',      name:'Iluminación LED interior', desc:'Tiras LED en módulos internos', price:180, emoji:'💡' },
+  { id:'cajones',  name:'Cajoneras con guías',       desc:'Guías telescópicas full extensión', price:220, emoji:'🗂️' },
+  { id:'espejo',   name:'Panel con espejo',           desc:'Espejo de cuerpo entero empotrado', price:150, emoji:'🪞' },
+  { id:'esquinas', name:'Cantos PVC color',          desc:'Cantos 3D que simulan madera real', price:80,  emoji:'📐' },
+  { id:'cerradura',name:'Cerradura con llave',       desc:'Seguridad para documentos y objetos de valor', price:90, emoji:'🔒' },
+  { id:'colgador', name:'Sistema colgador ropa',     desc:'Varillas extensibles de acero',      price:120, emoji:'👕' },
+];
+
+/* ═══════════════════════════════
+   STATE
+═══════════════════════════════ */
+let state = {
+  step:        0,
+  tipo:        null,
+  ancho:       0,
+  alto:        2.4,
+  fondo:       0.6,
+  modulos:     4,
+  puertas:     4,
+  material:    'roble',
+  jalador:     'perfil',
+  extras:      new Set(),
+  // contact
+  nombre:'', tel:'', email:'', distrito:'', nota:'',
+};
+
+/* ═══════════════════════════════
+   INIT RENDER
+═══════════════════════════════ */
+function init() {
+  renderMateriales();
+  renderJaladores();
+  renderExtras();
+  updateSliderStyle(document.getElementById('modulosSlider'));
+  updateSliderStyle(document.getElementById('puertasSlider'));
+  updatePrice();
+}
+
+/* ═══════════════════════════════
+   STEP NAVIGATION
+═══════════════════════════════ */
+function nextStep() {
+  if(state.step < 3) goToStep(state.step + 1);
+}
+function prevStep() {
+  if(state.step > 0) goToStep(state.step - 1);
+}
+function goToStep(n) {
+  document.getElementById(`step-${state.step}`).classList.remove('active');
+  state.step = n;
+  document.getElementById(`step-${state.step}`).classList.add('active');
+  updateNavDots();
+  document.querySelector('.config-panel').scrollTo({top:0, behavior:'smooth'});
+}
+
+function updateNavDots() {
+  for(let i=0; i<4; i++){
+    const d = document.getElementById(`ndot${i}`);
+    d.classList.remove('active','done');
+    if(i < state.step)  d.classList.add('done');
+    if(i === state.step) d.classList.add('active');
+  }
+}
+
+/* ═══════════════════════════════
+   STEP 1 — TIPO
+═══════════════════════════════ */
+function selectType(card) {
+  document.querySelectorAll('.type-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+  state.tipo = card.dataset.type;
+  document.getElementById('btn-next-0').disabled = false;
+  // Set defaults for dims
+  const defaults = {
+    cocina:{w:3.0,h:2.4,d:0.6}, closet:{w:2.4,h:2.4,d:0.6},
+    tv:{w:2.0,h:0.5,d:0.45},    banio:{w:0.9,h:0.8,d:0.45},
+    escritorio:{w:1.6,h:0.75,d:0.7}, otro:{w:2.0,h:2.0,d:0.6},
+  };
+  const def = defaults[state.tipo] || {w:2,h:2.4,d:0.6};
+  document.getElementById('dimW').value = def.w;
+  document.getElementById('dimH').value = def.h;
+  document.getElementById('dimD').value = def.d;
+  state.ancho = def.w; state.alto = def.h; state.fondo = def.d;
+  updatePrice();
+}
+
+/* ═══════════════════════════════
+   STEP 2 — MEDIDAS
+═══════════════════════════════ */
+function updateDims() {
+  state.ancho = parseFloat(document.getElementById('dimW').value)||0;
+  state.alto  = parseFloat(document.getElementById('dimH').value)||0;
+  state.fondo = parseFloat(document.getElementById('dimD').value)||0;
+  const area  = (state.ancho * state.alto).toFixed(2);
+  document.getElementById('areaCalc').textContent = area + ' m²';
+  if(state.tipo){
+    const pm2 = 'S/ ' + TIPOS[state.tipo].base;
+    document.getElementById('precioM2').textContent = pm2 + '/m²';
+  }
+  updatePrice();
+}
+
+function updateModulos(el) {
+  state.modulos = parseInt(el.value);
+  document.getElementById('modulosVal').textContent = state.modulos + ' módulo' + (state.modulos!==1?'s':'');
+  updateSliderStyle(el);
+  updatePrice();
+}
+
+function updatePuertas(el) {
+  state.puertas = parseInt(el.value);
+  document.getElementById('puertasVal').textContent = state.puertas + ' puerta' + (state.puertas!==1?'s':'');
+  updateSliderStyle(el);
+  updatePrice();
+}
+
+function updateSliderStyle(el) {
+  const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.setProperty('--pct', pct + '%');
+}
+
+/* ═══════════════════════════════
+   STEP 3 — MATERIALES
+═══════════════════════════════ */
+function renderMateriales() {
+  document.getElementById('materialGrid').innerHTML = MATERIALES.map(m=>`
+    <button class="mat-card${m.id===state.material?' selected':''}" onclick="selectMaterial('${m.id}')">
+      <div class="mat-swatch" style="background:${m.hex}"></div>
+      <div class="mat-name">${m.name}</div>
+      <div class="mat-price">${m.price}</div>
+    </button>`).join('');
+}
+
+function selectMaterial(id) {
+  state.material = id;
+  renderMateriales();
+  updatePrice();
+}
+
+function renderJaladores() {
+  document.getElementById('jaladorGrid').innerHTML = JALADORES.map(j=>`
+    <button class="mat-card${j.id===state.jalador?' selected':''}" onclick="selectJalador('${j.id}')">
+      <div class="mat-swatch" style="background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:1.2rem">${j.emoji}</div>
+      <div class="mat-name">${j.name}</div>
+      <div class="mat-price">${j.price}</div>
+    </button>`).join('');
+}
+
+function selectJalador(id) {
+  state.jalador = id;
+  renderJaladores();
+  updatePrice();
+}
+
+function renderExtras() {
+  document.getElementById('extrasList').innerHTML = EXTRAS.map(ex=>`
+    <div class="extra-item${state.extras.has(ex.id)?' selected':''}" onclick="toggleExtra('${ex.id}')">
+      <div class="extra-info">
+        <div class="extra-icon">${ex.emoji}</div>
+        <div class="extra-text">
+          <strong>${ex.name}</strong>
+          <span>${ex.desc}</span>
+        </div>
+      </div>
+      <div class="extra-right">
+        <div class="extra-price">+S/ ${ex.price}</div>
+        <div class="toggle"></div>
+      </div>
+    </div>`).join('');
+}
+
+function toggleExtra(id) {
+  if(state.extras.has(id)) state.extras.delete(id);
+  else state.extras.add(id);
+  renderExtras();
+  updatePrice();
+}
+
+/* ═══════════════════════════════
+   PRICE ENGINE
+═══════════════════════════════ */
+function calcPrice() {
+  if(!state.tipo) return { total:0, lines:[] };
+
+  const tipo     = TIPOS[state.tipo];
+  const mat      = MATERIALES.find(m=>m.id===state.material) || MATERIALES[0];
+  const jal      = JALADORES.find(j=>j.id===state.jalador)   || JALADORES[0];
+  const area     = Math.max(state.ancho * state.alto, 0.5);
+  const lines    = [];
+
+  // Base: área × precio por m²
+  const baseM2   = Math.round(area * tipo.base * mat.mult);
+  lines.push({ name: tipo.name, sub: `${area.toFixed(1)} m² × S/${tipo.base}`, amt: baseM2 });
+
+  // Módulos adicionales
+  const modCost  = Math.round(state.modulos * 45 * mat.mult);
+  lines.push({ name: 'Módulos', sub: `${state.modulos} módulos × S/45`, amt: modCost });
+
+  // Puertas
+  const puertaCost = Math.round(state.puertas * 38 * jal.mult);
+  lines.push({ name: 'Puertas / Jaladores', sub: `${state.puertas} puertas × S/38 (${jal.name})`, amt: puertaCost });
+
+  // Extras
+  state.extras.forEach(eid => {
+    const ex = EXTRAS.find(e=>e.id===eid);
+    if(ex) lines.push({ name: ex.name, sub: ex.desc, amt: ex.price });
+  });
+
+  // Instalación (incluida gratis si > S/800)
+  const subtotal = lines.reduce((a,b)=>a+b.amt,0);
+  const instalacion = subtotal >= 800 ? 0 : 150;
+  lines.push({ name:'Armado en domicilio', sub: instalacion===0 ? '¡Incluido gratis!' : 'Instalación técnica', amt:instalacion });
+
+  // Diseño 3D
+  lines.push({ name:'Diseño 3D', sub:'Renderizado fotorrealista', amt:0, free:true });
+
+  const total = lines.reduce((a,b)=>a+b.amt,0);
+  return { total, lines };
+}
+
+let _prevTotal = 0;
+let _animFrame = null;
+
+function updatePrice() {
+  const { total, lines } = calcPrice();
+
+  // Animate number
+  if(_animFrame) cancelAnimationFrame(_animFrame);
+  const from  = _prevTotal;
+  const to    = total;
+  const dur   = 600;
+  const start = performance.now();
+  const el    = document.getElementById('ppNum');
+  const wrap  = document.getElementById('ppTotal');
+
+  wrap.classList.add('updating');
+  function tick(now) {
+    const p   = Math.min((now-start)/dur, 1);
+    const cur = Math.round(from + (to-from) * easeOut(p));
+    el.textContent = cur.toLocaleString('es-PE');
+    if(p<1) _animFrame = requestAnimationFrame(tick);
+    else { wrap.classList.remove('updating'); _prevTotal = to; }
+  }
+  requestAnimationFrame(tick);
+
+  // Range label
+  const low  = Math.round(total * 0.9);
+  const high = Math.round(total * 1.12);
+  document.getElementById('ppRange').textContent = total > 0
+    ? `Rango estimado: S/ ${low.toLocaleString('es-PE')} – S/ ${high.toLocaleString('es-PE')}`
+    : 'Selecciona el tipo de mueble para comenzar';
+
+  // Meter (assume max ~12000)
+  const pct = Math.min((total / 10000) * 100, 100);
+  document.getElementById('ppMeter').style.width = pct + '%';
+
+  // Savings
+  const savEl = document.getElementById('ppSavings');
+  savEl.classList.toggle('hidden', total < 800);
+
+  // Breakdown
+  const bd = document.getElementById('ppBreakdown');
+  bd.innerHTML = lines.map(l=>`
+    <div class="pp-line">
+      <div class="pp-line-name"><strong>${l.name}</strong>${l.sub}</div>
+      <div class="pp-line-amt${l.amt===0?' zero':''}">
+        ${l.free ? '<span style="color:var(--green);font-size:.72rem">GRATIS</span>' : l.amt>0 ? 'S/ '+l.amt.toLocaleString('es-PE') : '—'}
+      </div>
+    </div>`).join('');
+
+  // Badge
+  if(state.tipo) {
+    const t = TIPOS[state.tipo];
+    document.getElementById('ppBadge').innerHTML = `${t.emoji} ${t.name} · 18mm`;
+  }
+}
+
+function easeOut(t){ return 1 - Math.pow(1-t, 3); }
+
+/* ═══════════════════════════════
+   STEP 4 — SUBMIT
+═══════════════════════════════ */
+function submitQuote() {
+  const nombre = document.getElementById('ctNombre').value.trim();
+  const tel    = document.getElementById('ctTel').value.trim();
+  if(!nombre || !tel){
+    document.getElementById('ctNombre').style.borderColor = nombre ? '' : 'var(--red, #e05)';
+    document.getElementById('ctTel').style.borderColor   = tel    ? '' : 'var(--red, #e05)';
+    return;
+  }
+
+  const { total } = calcPrice();
+  const tipo   = state.tipo ? TIPOS[state.tipo].name : 'No especificado';
+  const mat    = MATERIALES.find(m=>m.id===state.material)?.name || '';
+  const extras = [...state.extras].map(id=>EXTRAS.find(e=>e.id===id)?.name).filter(Boolean).join(', ');
+  const ref    = 'COT-' + Date.now().toString().slice(-4);
+
+  const msg = `¡Hola MELAMFORM! Me interesa cotizar:\n\n` +
+    `📌 *Referencia:* ${ref}\n` +
+    `👤 *Nombre:* ${nombre}\n` +
+    `📞 *Teléfono:* ${tel}\n\n` +
+    `🪵 *Tipo:* ${tipo}\n` +
+    `📐 *Medidas:* ${state.ancho}m × ${state.alto}m × ${state.fondo}m\n` +
+    `🎨 *Material:* ${mat}\n` +
+    `🔧 *Extras:* ${extras || 'Ninguno'}\n\n` +
+    `💰 *Precio estimado:* S/ ${total.toLocaleString('es-PE')}\n` +
+    `📍 *Distrito:* ${document.getElementById('ctDistrito').value || 'Por definir'}\n\n` +
+    `${document.getElementById('ctNota').value ? '📝 *Nota:* ' + document.getElementById('ctNota').value : ''}`;
+
+  // Show success
+  document.getElementById(`step-3`).classList.remove('active');
+  document.getElementById('successScreen').classList.add('show');
+  document.getElementById('successRef').textContent = ref;
+  updateNavDots();
+
+  setTimeout(()=> openWA(msg), 500);
+}
+
+function openWA(msg) {
+  const num  = '51999999999'; // ← reemplaza con tu número
+  const text = msg || '¡Hola MELAMFORM! Me interesa cotizar muebles en melamina.';
+  window.open(`https://wa.me/${num}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+}
+
+function resetQuote() {
+  location.reload();
+}
+
+/* ═══════════════════════════════
+   BOOT
+═══════════════════════════════ */
+init();
+</script>
+</body>
+</html>
